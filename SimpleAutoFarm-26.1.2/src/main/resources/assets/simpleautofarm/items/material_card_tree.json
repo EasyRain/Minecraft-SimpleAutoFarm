@@ -1,6 +1,32 @@
 {
-    "model": {
-        "model": "simpleautofarm:item/material_card_tree",
-        "type": "minecraft:model"
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "firstperson_lefthand",
+          "firstperson_righthand",
+          "thirdperson_lefthand",
+          "thirdperson_righthand"
+        ],
+        "model": {
+          "type": "minecraft:special",
+          "base": "simpleautofarm:item/card_base",
+          "model": {
+            "type": "simpleautofarm:card",
+            "held": true
+          }
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:special",
+      "base": "simpleautofarm:item/card_base",
+      "model": {
+        "type": "simpleautofarm:card",
+        "held": false
+      }
     }
+  }
 }

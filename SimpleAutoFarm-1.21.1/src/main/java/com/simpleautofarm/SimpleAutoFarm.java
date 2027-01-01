@@ -22,6 +22,7 @@ import com.simpleautofarm.block.VoidSingularityBlockEntity;
 import com.simpleautofarm.block.WaterSourceBlock;
 import com.simpleautofarm.block.WaterSourceBlockEntity;
 import com.simpleautofarm.client.BeehiveScreen;
+import com.simpleautofarm.client.CardClientExtensions;
 import com.simpleautofarm.client.ConfigScreens;
 import com.simpleautofarm.client.FarmScreen;
 import com.simpleautofarm.client.FluidFarmRenderer;
@@ -77,6 +78,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.minecraft.client.renderer.BiomeColors;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
@@ -423,6 +425,7 @@ public class SimpleAutoFarm {
         if (FMLEnvironment.dist.isClient()) {
             modEventBus.addListener(SimpleAutoFarm::onClientSetup);
             modEventBus.addListener(SimpleAutoFarm::onRegisterRenderers);
+            modEventBus.addListener(SimpleAutoFarm::onRegisterClientExtensions);
             modEventBus.addListener(SimpleAutoFarm::onRegisterBlockColors);
             modEventBus.addListener(SimpleAutoFarm::onRegisterItemColors);
         }
@@ -497,6 +500,11 @@ public class SimpleAutoFarm {
         event.registerBlockEntityRenderer(VOID_SINGULARITY_BLOCK_ENTITY.get(), VoidSingularityRenderer::new);
         // The fluid farm's inner cube is drawn by a renderer, so every fluid shows its own texture and tint.
         event.registerBlockEntityRenderer(FLUID_FARM_BLOCK_ENTITY.get(), FluidFarmRenderer::new);
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    private static void onRegisterClientExtensions(RegisterClientExtensionsEvent event) {
+        CardClientExtensions.register(event);
     }
 
     /**

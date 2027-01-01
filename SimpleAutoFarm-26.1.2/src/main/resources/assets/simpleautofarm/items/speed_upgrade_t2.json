@@ -1,6 +1,9 @@
 {
-    "model":  {
-                  "model":  "simpleautofarm:item/speed_upgrade_t2",
-                  "type":  "minecraft:model"
-              }
+  "model": {
+    "type": "minecraft:special",
+    "base": "simpleautofarm:item/upgrade_sprite_base",
+    "model": {
+      "type": "simpleautofarm:upgrade_sprite"
+    }
+  }
 }

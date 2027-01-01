@@ -75,10 +75,13 @@ import com.simpleautofarm.event.EntityCardProgress;
 import com.simpleautofarm.event.SyntheticDeathDrops;
 import com.simpleautofarm.item.EntityCardItem;
 import com.simpleautofarm.item.MaterialCardItem;
+import com.simpleautofarm.client.CardSpecialRenderer;
+import com.simpleautofarm.client.UpgradeSpriteSpecialRenderer;
 import net.minecraft.client.color.block.BlockTintSources;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -401,6 +404,7 @@ public class SimpleAutoFarm {
         if (FMLEnvironment.getDist().isClient()) {
             modEventBus.addListener(SimpleAutoFarm::onClientSetup);
             modEventBus.addListener(SimpleAutoFarm::onRegisterRenderers);
+            modEventBus.addListener(SimpleAutoFarm::onRegisterSpecialModelRenderers);
             modEventBus.addListener(SimpleAutoFarm::onRegisterBlockTintSources);
         }
     }
@@ -470,6 +474,12 @@ public class SimpleAutoFarm {
     private static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(VOID_SINGULARITY_BLOCK_ENTITY.get(), VoidSingularityRenderer::new);
         event.registerBlockEntityRenderer(FLUID_FARM_BLOCK_ENTITY.get(), FluidFarmRenderer::new);
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    private static void onRegisterSpecialModelRenderers(RegisterSpecialModelRendererEvent event) {
+        event.register(SimpleAutoFarm.prefix("card"), CardSpecialRenderer.Unbaked.MAP_CODEC);
+        event.register(SimpleAutoFarm.prefix("upgrade_sprite"), UpgradeSpriteSpecialRenderer.Unbaked.MAP_CODEC);
     }
 
     /**
