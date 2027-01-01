@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " F ",
+    "CBC",
+    " F "
+  ],
+  "key": {
+    "F": "minecraft:gold_ingot",
+    "C": "minecraft:blast_furnace",
+    "B": "simpleautofarm:upgrade_base"
+  },
+  "result": {
+    "id": "simpleautofarm:smelt_upgrade",
+    "count": 1
+  }
+}

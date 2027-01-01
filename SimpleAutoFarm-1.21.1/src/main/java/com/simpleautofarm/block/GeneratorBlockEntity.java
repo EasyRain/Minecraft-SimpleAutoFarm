@@ -56,8 +56,8 @@ public class GeneratorBlockEntity extends BlockEntity implements MenuProvider, C
             if (!(stack.getItem() instanceof UpgradeItem upgrade)) {
                 return false;
             }
-            // The generator accepts speed and efficiency only.
-            if (upgrade.getType() == UpgradeType.YIELD) {
+            // The generator accepts speed, efficiency, the combined and creative upgrades only.
+            if (upgrade.getType() == UpgradeType.YIELD || upgrade.getType() == UpgradeType.SMELT) {
                 return false;
             }
             // At most one upgrade of each type per machine, and the combined upgrade never shares a
@@ -402,7 +402,7 @@ public class GeneratorBlockEntity extends BlockEntity implements MenuProvider, C
 
     /** Shift-right-click insertion; the generator accepts speed and efficiency upgrades only. */
     public boolean tryInsertUpgrade(Player player, ItemStack held, UpgradeItem upgrade) {
-        if (upgrade.getType() == UpgradeType.YIELD) {
+        if (upgrade.getType() == UpgradeType.YIELD || upgrade.getType() == UpgradeType.SMELT) {
             return false;
         }
         // The combined upgrade replaces Speed and Efficiency, so it can never join a machine that

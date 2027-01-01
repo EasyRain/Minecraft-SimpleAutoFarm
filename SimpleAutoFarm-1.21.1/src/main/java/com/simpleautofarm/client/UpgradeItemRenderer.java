@@ -29,6 +29,7 @@ public final class UpgradeItemRenderer extends BlockEntityWithoutLevelRenderer {
     private static final float TILE_U = 16.0F / 128.0F;
     private static final float TILE_V = 16.0F / 32.0F;
     private static final int TILE_PLATE_T1 = 0;
+    private static final int TILE_PLATE_T2 = 1;
     private static final int TILE_CREATIVE = 4;
     private static final int TILE_ICON_SPEED = 5;
     private static final int TILE_ICON_EFFICIENCY = 6;
@@ -36,6 +37,7 @@ public final class UpgradeItemRenderer extends BlockEntityWithoutLevelRenderer {
     private static final int TILE_ICON_MOTION = 8;
     private static final int TILE_ICON_FORTUNE = 9;
     private static final int TILE_UPGRADE_BASE = 10;
+    private static final int TILE_ICON_SMELT = 11;
 
     private static final float Z_NORTH = 7.5F / 16.0F;
     private static final float Z_SOUTH = 8.5F / 16.0F;
@@ -101,6 +103,10 @@ public final class UpgradeItemRenderer extends BlockEntityWithoutLevelRenderer {
         if (item.getType() == UpgradeType.CREATIVE) {
             return TILE_CREATIVE;
         }
+        if (item.getType() == UpgradeType.SMELT) {
+            // the automatic smelting card uses the tier-2 gold plate
+            return TILE_PLATE_T2;
+        }
         int tier = Math.max(1, Math.min(4, item.getTier()));
         return TILE_PLATE_T1 + (tier - 1);
     }
@@ -114,6 +120,7 @@ public final class UpgradeItemRenderer extends BlockEntityWithoutLevelRenderer {
             case MOTION -> TILE_ICON_MOTION;
             case FORTUNE -> TILE_ICON_FORTUNE;
             case CREATIVE -> -1;
+            case SMELT -> TILE_ICON_SMELT;
         };
     }
 

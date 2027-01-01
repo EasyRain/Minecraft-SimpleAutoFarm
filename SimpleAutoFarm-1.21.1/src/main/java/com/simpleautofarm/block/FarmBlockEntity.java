@@ -109,6 +109,9 @@ public class FarmBlockEntity extends BlockEntity implements MenuProvider, Contai
             if (!(stack.getItem() instanceof UpgradeItem upgrade)) {
                 return false;
             }
+            if (!acceptsUpgrade(upgrade)) {
+                return false;
+            }
             // At most one upgrade of each type per machine, and the combined upgrade never shares a
             // machine with Speed/Efficiency (it replaces both).
             for (int i = 0; i < UPGRADE_SLOTS; i++) {
@@ -200,6 +203,14 @@ public class FarmBlockEntity extends BlockEntity implements MenuProvider, Contai
     /** Which material cards this machine accepts; the crop farm takes everything but ore. */
     protected boolean acceptsMaterialCard(MaterialCardItem.Kind kind) {
         return kind != MaterialCardItem.Kind.ORE;
+    }
+
+    /**
+     * Which upgrade types this machine accepts. The automatic smelting upgrade is ore-farm only;
+     * the crop farm and the other farm-style machines (beehive, mob farm, fluid farm) refuse it.
+     */
+    protected boolean acceptsUpgrade(UpgradeItem upgrade) {
+        return upgrade.getType() != UpgradeType.SMELT;
     }
 
     /**
@@ -1042,6 +1053,9 @@ public class FarmBlockEntity extends BlockEntity implements MenuProvider, Contai
      * or replaces an existing lower-tier upgrade of the same type (returning the old one).
      */
     public boolean tryInsertUpgrade(Player player, ItemStack held, UpgradeItem upgrade) {
+        if (!acceptsUpgrade(upgrade)) {
+            return false;
+        }
         // The combined upgrade replaces Speed and Efficiency, so it can never join a machine that
         // already holds either of them (and vice versa).
         for (int i = 0; i < UPGRADE_SLOTS; i++) {

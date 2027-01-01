@@ -257,6 +257,10 @@ public class SimpleAutoFarm {
     public static final DeferredHolder<Item, Item> CREATIVE_UPGRADE = ITEMS.register("creative_upgrade",
             () -> new UpgradeItem(UpgradeType.CREATIVE, 1, new Item.Properties()));
 
+    /** Ore farm only: automatically cooks every output through the blast furnace / furnace recipes. */
+    public static final DeferredHolder<Item, Item> SMELT_UPGRADE = ITEMS.register("smelt_upgrade",
+            () -> new UpgradeItem(UpgradeType.SMELT, 1, new Item.Properties()));
+
     public static final DeferredHolder<Item, Item> ENTITY_CARD = ITEMS.register("entity_card",
             () -> new EntityCardItem(new Item.Properties().stacksTo(1)));
 
@@ -374,6 +378,7 @@ public class SimpleAutoFarm {
                                 output.accept(FORTUNE_UPGRADE_T3.get());
                                 output.accept(FORTUNE_UPGRADE_T4.get());
                                 output.accept(CREATIVE_UPGRADE.get());
+                                output.accept(SMELT_UPGRADE.get());
                                 output.accept(ENTITY_CARD.get());
                                 output.accept(ENTITY_CARD_ANIMAL.get());
                                 output.accept(ENTITY_CARD_MONSTER.get());

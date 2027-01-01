@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "simpleautofarm:item/upgrade_sprite_base",
+    "model": {
+      "type": "simpleautofarm:upgrade_sprite"
+    }
+  }
+}

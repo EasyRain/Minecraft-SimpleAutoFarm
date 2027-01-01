@@ -91,6 +91,10 @@ public class UpgradeItem extends Item {
                 line(tooltipComponents, "farm.energy_up", UpgradeEffects.fortuneEnergyPercent(tier));
                 line(tooltipComponents, "farm.fortune_stack", UpgradeEffects.fortuneStackFactor(tier));
             }
+            case SMELT -> {
+                header(tooltipComponents, "machine.ore_farm");
+                line(tooltipComponents, "ore_farm.smelt");
+            }
         }
         // The combined upgrade replaces Speed + Efficiency, so it conflicts with both of them;
         // Speed and Efficiency never conflict with each other.
@@ -99,6 +103,9 @@ public class UpgradeItem extends Item {
                     .withStyle(ChatFormatting.DARK_GRAY));
         } else if (type == UpgradeType.MOTION) {
             tooltipComponents.add(Component.translatable("tooltip.simpleautofarm.upgrade.exclusive.motion")
+                    .withStyle(ChatFormatting.DARK_GRAY));
+        } else if (type == UpgradeType.SMELT) {
+            tooltipComponents.add(Component.translatable("tooltip.simpleautofarm.upgrade.ore_farm_only")
                     .withStyle(ChatFormatting.DARK_GRAY));
         }
     }

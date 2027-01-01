@@ -245,6 +245,10 @@ public class SimpleAutoFarm {
     public static final DeferredItem<UpgradeItem> CREATIVE_UPGRADE = ITEMS.registerItem("creative_upgrade",
             props -> new UpgradeItem(UpgradeType.CREATIVE, 1, props));
 
+    /** Ore farm only: automatically cooks every output through the blast furnace / furnace recipes. */
+    public static final DeferredItem<UpgradeItem> SMELT_UPGRADE = ITEMS.registerItem("smelt_upgrade",
+            props -> new UpgradeItem(UpgradeType.SMELT, 1, props));
+
     public static boolean isUpgradeItem(Item item) {
         return item instanceof UpgradeItem;
     }
@@ -337,6 +341,7 @@ public class SimpleAutoFarm {
                                 output.accept(FORTUNE_UPGRADE_T3.get());
                                 output.accept(FORTUNE_UPGRADE_T4.get());
                                 output.accept(CREATIVE_UPGRADE.get());
+                                output.accept(SMELT_UPGRADE.get());
                                 output.accept(ENTITY_CARD_ITEM.get());
                                 output.accept(ENTITY_CARD_ANIMAL.get());
                                 output.accept(ENTITY_CARD_MONSTER.get());
